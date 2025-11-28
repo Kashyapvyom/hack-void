@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: submitrack-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: submitrack-frontend
+  template:
+    metadata:
+      labels:
+        app: submitrack-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: submitrack/frontend:latest
+          ports:
+            - containerPort: 80
